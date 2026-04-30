@@ -3,19 +3,26 @@ import java.util.Scanner;
 
 public class TicTacToe {
 
-        public static void main(String[] args) {
-
+    public static void main(String[] args) {
         int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+
+        int[] position = convertSlotToIndex(slot);
+
+        System.out.println("Slot: " + slot);
+        System.out.println("Row: " + position[0]);
+        System.out.println("Column: " + position[1]);
     }
 
-   
     static int getUserSlot() {
         Scanner sc = new Scanner(System.in);
+        System.out.print("Enter slot (1-9): ");
+        return sc.nextInt();
+    }
 
-        System.out.print("Enter a slot number (1-9): ");
-        int slot = sc.nextInt();
+    static int[] convertSlotToIndex(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
 
-        return slot;
+        return new int[]{row, col};
     }
 }
