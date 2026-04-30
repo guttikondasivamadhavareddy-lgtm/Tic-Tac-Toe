@@ -1,41 +1,21 @@
-import java.util.Random;
+import java.util.Scanner;
+
 
 public class TicTacToe {
 
-    static boolean isHumanTurn;
-    static char humanSymbol;
-    static char computerSymbol;
+        public static void main(String[] args) {
 
-    public static void main(String[] args) {
-        tossAndAssignSymbols();
-        displayTossResult();
+        int slot = getUserSlot();
+        System.out.println("Slot entered: " + slot);
     }
 
    
-    static void tossAndAssignSymbols() {
-        Random rand = new Random();
-        int toss = rand.nextInt(2); // 0 or 1
+    static int getUserSlot() {
+        Scanner sc = new Scanner(System.in);
 
-        if (toss == 0) {
-            // Human starts first
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-            isHumanTurn = false;
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-    }
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = sc.nextInt();
 
-    static void displayTossResult() {
-        if (isHumanTurn) {
-            System.out.println("Human won the toss and will play first.");
-        } else {
-            System.out.println("Computer won the toss and will play first.");
-        }
-
-        System.out.println("Human Symbol: " + humanSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
+        return slot;
     }
 }
