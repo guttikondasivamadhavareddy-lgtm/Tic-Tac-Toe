@@ -1,31 +1,51 @@
+import java.util.Random;
+
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char[][] board = {
+        {'X', '-', '-'},
+        {'-', 'O', '-'},
+        {'-', '-', 'X'}
+    };
 
+    static char computerSymbol = 'O';
 
     public static void main(String[] args) {
 
-        initializeBoard();   // fill board with '-'
+        System.out.println("Board before computer move:");
+        printBoard();
 
-        placeMove(0, 0, 'X');  // sample move
-        placeMove(1, 1, 'O');  // another move
+        computerMove();
 
-        printBoard(); // display board
+        System.out.println("Board after computer move:");
+        printBoard();
     }
 
 
-    static void initializeBoard() {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
+    static void computerMove() {
+        Random rand = new Random();
+        int slot, row, col;
+
+        while (true) {
+            slot = rand.nextInt(9) + 1; // 1–9
+
+            row = (slot - 1) / 3;
+            col = (slot - 1) % 3;
+
+            if (isValidMove(row, col)) {
+                board[row][col] = computerSymbol;
+                System.out.println("Computer chose slot: " + slot);
+                break;
             }
         }
     }
 
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
+  
+    static boolean isValidMove(int row, int col) {
+        return board[row][col] == '-';
     }
 
+ 
     static void printBoard() {
         System.out.println("-------------");
         for (int i = 0; i < 3; i++) {
