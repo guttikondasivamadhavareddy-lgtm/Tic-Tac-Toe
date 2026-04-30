@@ -1,28 +1,30 @@
-import java.util.Scanner;
-
-
 public class TicTacToe {
 
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
+
+    
     public static void main(String[] args) {
-        int slot = getUserSlot();
-
-        int[] position = convertSlotToIndex(slot);
-
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        System.out.println(isValidMove(1, 1)); // valid
+        System.out.println(isValidMove(3, 0)); // out of bounds
     }
 
-    static int getUserSlot() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter slot (1-9): ");
-        return sc.nextInt();
-    }
+   
+    static boolean isValidMove(int row, int col) {
 
-    static int[] convertSlotToIndex(int slot) {
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
+        // Check boundaries (0–2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
 
-        return new int[]{row, col};
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true;
     }
 }
