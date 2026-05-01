@@ -15,7 +15,8 @@ public class TicTacToe {
 
     public static void main(String[] args) {
 
-        while (true) {
+        while (true) {   // UC8: Game Loop
+
             printBoard();
 
             if (isHumanTurn) {
@@ -25,8 +26,9 @@ public class TicTacToe {
                 System.out.println("Computer Turn");
                 computerMove();
             }
-            
-            if (checkWin()) {
+
+            // UC9: Check Win (IMPORTANT CHANGE)
+            if (checkWin(board, isHumanTurn ? humanSymbol : computerSymbol)) {
                 printBoard();
                 if (isHumanTurn) {
                     System.out.println("Human Wins!");
@@ -36,14 +38,13 @@ public class TicTacToe {
                 break;
             }
 
-            
+            // UC10 (already in your code)
             if (checkDraw()) {
                 printBoard();
                 System.out.println("Game Draw!");
                 break;
             }
 
-        
             isHumanTurn = !isHumanTurn;
         }
     }
@@ -86,31 +87,34 @@ public class TicTacToe {
         }
     }
 
-    
     static boolean isValidMove(int row, int col) {
-        return row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == '-';
+        return row >= 0 && row < 3 &&
+               col >= 0 && col < 3 &&
+               board[row][col] == '-';
     }
 
-    static boolean checkWin() {
+    // ✅ UC9 (Properly separated)
+    static boolean checkWin(char[][] board, char symbol) {
 
         // Rows & Columns
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] != '-' &&
-                board[i][0] == board[i][1] &&
-                board[i][1] == board[i][2]) return true;
+            if (board[i][0] == symbol &&
+                board[i][1] == symbol &&
+                board[i][2] == symbol) return true;
 
-            if (board[0][i] != '-' &&
-                board[0][i] == board[1][i] &&
-                board[1][i] == board[2][i]) return true;
+            if (board[0][i] == symbol &&
+                board[1][i] == symbol &&
+                board[2][i] == symbol) return true;
         }
 
-        if (board[0][0] != '-' &&
-            board[0][0] == board[1][1] &&
-            board[1][1] == board[2][2]) return true;
+        // Diagonals
+        if (board[0][0] == symbol &&
+            board[1][1] == symbol &&
+            board[2][2] == symbol) return true;
 
-        if (board[0][2] != '-' &&
-            board[0][2] == board[1][1] &&
-            board[1][1] == board[2][0]) return true;
+        if (board[0][2] == symbol &&
+            board[1][1] == symbol &&
+            board[2][0] == symbol) return true;
 
         return false;
     }
