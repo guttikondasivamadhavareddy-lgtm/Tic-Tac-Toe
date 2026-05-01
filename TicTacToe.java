@@ -15,7 +15,7 @@ public class TicTacToe {
 
     public static void main(String[] args) {
 
-        while (true) {   // UC8: Game Loop
+        while (true) {
 
             printBoard();
 
@@ -27,7 +27,7 @@ public class TicTacToe {
                 computerMove();
             }
 
-            // UC9: Check Win (IMPORTANT CHANGE)
+            
             if (checkWin(board, isHumanTurn ? humanSymbol : computerSymbol)) {
                 printBoard();
                 if (isHumanTurn) {
@@ -38,13 +38,14 @@ public class TicTacToe {
                 break;
             }
 
-            // UC10 (already in your code)
-            if (checkDraw()) {
+        
+            if (isDraw(board)) {
                 printBoard();
-                System.out.println("Game Draw!");
+                System.out.println("Game is a Draw!");
                 break;
             }
 
+            
             isHumanTurn = !isHumanTurn;
         }
     }
@@ -93,10 +94,9 @@ public class TicTacToe {
                board[row][col] == '-';
     }
 
-    // ✅ UC9 (Properly separated)
+    
     static boolean checkWin(char[][] board, char symbol) {
 
-        // Rows & Columns
         for (int i = 0; i < 3; i++) {
             if (board[i][0] == symbol &&
                 board[i][1] == symbol &&
@@ -107,7 +107,6 @@ public class TicTacToe {
                 board[2][i] == symbol) return true;
         }
 
-        // Diagonals
         if (board[0][0] == symbol &&
             board[1][1] == symbol &&
             board[2][2] == symbol) return true;
@@ -119,7 +118,9 @@ public class TicTacToe {
         return false;
     }
 
-    static boolean checkDraw() {
+    
+    static boolean isDraw(char[][] board) {
+
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 if (board[i][j] == '-') {
@@ -127,6 +128,7 @@ public class TicTacToe {
                 }
             }
         }
+
         return true;
     }
 
